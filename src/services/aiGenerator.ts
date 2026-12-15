@@ -1650,7 +1650,7 @@ export async function generateCharacterImage(params: {
       fd.append('model', model)
       fd.append('prompt', prompt)
       allImageRefs.forEach((du, i) => {
-        fd.append('image[]', dataUrlToBlob(du), `ref_${i + 1}.png`)
+        fd.append('image', dataUrlToBlob(du), `ref_${i + 1}.png`)
       })
       if (g.size !== 'auto') fd.append('size', g.size)
       if (g.quality !== 'auto') fd.append('quality', g.quality)
