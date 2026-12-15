@@ -1649,8 +1649,9 @@ export async function generateCharacterImage(params: {
       const fd = new FormData()
       fd.append('model', model)
       fd.append('prompt', prompt)
+      const imageField = allImageRefs.length === 1 ? 'image' : 'image[]'
       allImageRefs.forEach((du, i) => {
-        fd.append('image', dataUrlToBlob(du), `ref_${i + 1}.png`)
+        fd.append(imageField, dataUrlToBlob(du), `ref_${i + 1}.png`)
       })
       if (g.size !== 'auto') fd.append('size', g.size)
       if (g.quality !== 'auto') fd.append('quality', g.quality)
